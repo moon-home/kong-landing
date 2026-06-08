@@ -4,134 +4,656 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KΦng — Personal Sovereignty</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0a0a0a; color: #f5f5f7; line-height: 1.6; max-width: 650px; margin: 40px auto; padding: 0 20px; }
-        h1, h2, h3 { color: #ffffff; font-weight: 600; }
-        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        a { color: #2997ff; text-decoration: none; }
-        .hero-tag { font-size: 1.25rem; color: #86868b; margin-bottom: 2rem; }
-        .btn { display: inline-block; background: #fff; color: #000; padding: 12px 24px; border-radius: 6px; font-weight: 500; margin-top: 1rem; }
-        .feature-box { border-left: 2px solid #333; padding-left: 20px; margin: 2rem 0; }
-        form { background: #1c1c1e; padding: 30px; border-radius: 12px; margin-top: 3rem; }
-        label { display: block; margin-bottom: 8px; color: #86868b; font-size: 0.9rem; }
-        input, textarea { width: 100%; padding: 12px; background: #2c2c2e; border: 1px solid #3a3a3c; border-radius: 6px; color: #fff; margin-bottom: 20px; box-sizing: border-box; font-family: inherit; }
-        input:focus, textarea:focus { border-color: #2997ff; outline: none; }
-        button[type="submit"] { background: #2997ff; color: white; border: none; width: 100%; padding: 14px; border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: 600; }
-        footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #2c2c2e; color: #86868b; font-size: 0.85rem; }
-    </style>
     
-    </head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #000000;
+            --panel: #050505;
+            --panel-hover: #09090b;
+            --border: #141414;
+            --border-focus: #222225;
+            
+            /* High Contrast Color System */
+            --accent: #00ff66; /* Neon Terminal Green */
+            --text-main: #ffffff;
+            --text-body: #a1a1a5;
+            --text-muted: #4e4e52;
+            
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for the sticky nav bar */
+        }
+
+        body { 
+            font-family: var(--font-sans);
+            background: var(--bg); 
+            color: var(--text-body); 
+            line-height: 1.6; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Sticky Precision Navigation Header Bar */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            padding: 18px 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "■";
+            color: var(--accent);
+            font-size: 0.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-body);
+            text-decoration: none;
+            transition: color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links { display: none; } /* Collapse nav choices on narrow mobile arrays */
+        }
+
+        /* Monolithic Chassis */
+        .main-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        /* Above the Fold Center Interlock Engine */
+        .hero-viewport {
+            min-height: calc(90vh - 58px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Absolute horizontal balance */
+            text-align: center;   /* Center paragraph layout arrays */
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 720px; /* Constrain viewport layout from wide spillover */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 600; 
+            color: var(--text-main); 
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-tag { 
+            font-size: 1.4rem; 
+            font-weight: 500;
+            color: var(--text-main); 
+            margin-bottom: 16px; 
+            max-width: 640px;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-body);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        /* Pixel Motif Decorative Divider Block */
+        .pixel-motif {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            letter-spacing: 0.3em;
+        }
+
+        /* Neon Adaptive Structural Button */
+        .btn { 
+            display: inline-block; 
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-focus);
+            padding: 14px 28px; 
+            border-radius: 4px; 
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500; 
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn:hover { 
+            border-color: var(--accent);
+            box-shadow: 0 0 16px rgba(0, 255, 102, 0.15);
+            background: rgba(0, 255, 102, 0.02);
+        }
+
+        /* Section Header Layout Architecture */
+        .content-block {
+            padding: 72px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Absolute Master Header Hierarchy Control */
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 1.85rem; /* Larger font size than all content inside */
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .section-label span {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+
+        .heavy-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.45;
+            color: var(--text-main);
+            max-width: 680px;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .body-p {
+            font-size: 1.02rem;
+            max-width: 680px;
+            color: var(--text-body);
+        }
+
+        /* Hover Disclosure Matrix Grid Layout */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border-top: 1px solid var(--border);
+            margin-top: 36px;
+            background: var(--border);
+            gap: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        .feature-box { 
+            padding: 36px;
+            background: var(--panel);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-box h3 {
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.2s ease;
+        }
+
+        .feature-box h3 .index {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        .feature-box .fold-content {
+            max-height: 3em; /* Clean folded state showing teaser snippet */
+            opacity: 0.7;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+            font-size: 0.92rem;
+            color: var(--text-body);
+            line-height: 1.55;
+        }
+
+        /* Unfold Kinetic Reactions */
+        .feature-box:hover {
+            background: var(--panel-hover);
+            box-shadow: inset 0 0 0 1px rgba(0, 255, 102, 0.03);
+        }
+
+        .feature-box:hover h3 {
+            color: var(--accent);
+        }
+
+        .feature-box:hover h3 .index {
+            color: var(--accent);
+        }
+
+        .feature-box:hover .fold-content {
+            max-height: 240px; /* Fully dispatches text layout blocks without vertical clipping */
+            opacity: 1;
+        }
+
+        /* 16:9 Telemetry / Video Presentation Slot */
+        .video-container {
+            margin-top: 48px;
+            background: #020202;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0, 255, 102, 0.01) 50%, rgba(0, 0, 0, 0.3) 50%);
+            background-size: 100% 4px;
+            z-index: 1;
+        }
+
+        .video-placeholder-ui {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .video-placeholder-ui span {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .video-play-icon {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--border-focus);
+            border-radius: 50%;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #000;
+        }
+
+        .video-container:hover .video-play-icon {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
+        }
+
+        /* Process Steps Matrix */
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            max-width: 680px;
+            margin-top: 12px;
+        }
+
+        .process-step h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .process-step h4::before {
+            content: "■";
+            color: var(--accent);
+            font-size: 0.6rem;
+        }
+        
+        .process-step p {
+            font-size: 1rem;
+            color: var(--text-body);
+        }
+
+        /* Form Allocation Container Component */
+        .form-container {
+            background: #030303;
+            max-width: 520px;
+            border: 1px solid var(--accent); /* High Visibility Border Definition */
+            box-shadow: 0 0 24px rgba(0, 255, 102, 0.04);
+            padding: 36px;
+            margin-top: 24px;
+            border-radius: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            color: var(--text-main); 
+            font-size: 0.75rem; 
+            font-family: var(--font-mono);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label::before {
+            content: "■";
+            color: var(--accent);
+            font-size: 0.5rem;
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            background: #000000; 
+            border: 1px solid var(--border); 
+            border-radius: 4px; 
+            color: var(--text-main); 
+            font-family: var(--font-sans); 
+            font-size: 0.92rem;
+            transition: all 0.15s ease;
+        }
+
+        input:focus, textarea:focus { 
+            border-color: var(--accent); 
+            outline: none; 
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.05);
+        }
+
+        ::placeholder {
+            color: #323235;
+        }
+
+        /* High Intent Primary Submit Button Alignment */
+        button[type="submit"] { 
+            background: transparent;
+            color: var(--text-main); 
+            border: 1px solid var(--border-focus); 
+            width: 100%; 
+            padding: 16px; 
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem; 
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer; 
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        button[type="submit"]:hover {
+            border-color: var(--accent);
+            background: rgba(0, 255, 102, 0.02);
+            box-shadow: 0 0 16px rgba(0, 255, 102, 0.1);
+        }
+
+        footer {
+            padding: 48px 40px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+        }
+        footer p { margin-bottom: 6px; }
+    </style>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "84a45d2af5184e1cb0e51807dea37eb8"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
 <body>
 
-    <header>
-        <h1>KΦng</h1>
-        <div class="hero-tag">Personal sovereignty through digital observability.</div>
-        <p>Your patterns, goals, and moments — captured quietly, surfaced timely.</p>
-        <a href="#join" class="btn" id="hero-cta-btn">Request Early Access</a>
+    <header class="sticky-header">
+        <nav class="nav-container">
+            <a href="#" class="logo">KΦNG</a>
+            <div class="nav-links">
+                <a href="#who">Who It's For</a>
+                <a href="#what">What It Does</a>
+                <a href="#how">How To Start</a>
+                <a href="#join">Early Access</a>
+            </div>
+            <div style="color: var(--text-muted); font-size: 0.7rem; font-family: var(--font-mono);">V0.1-ALPHA</div>
+        </nav>
     </header>
 
-    <hr style="border: 0; border-top: 1px solid #2c2c2e; margin: 3rem 0;">
-
-    <section>
-        <h2>WHO THIS IS FOR</h2>
-        <p>You already track yourself. You journal, you review your week, you notice patterns. You know what you want. You just spend too much energy holding the threads — keeping the record, maintaining the knowing, circling back to what you already figured out last Tuesday.</p>
-        <p><strong>KΦng is for people who are serious about how they spend their life, and ready to stop doing the low-level work of remembering it.</strong></p>
-    </section>
-
-    <section>
-        <h2>FEATURES</h2>
-        <div class="feature-box">
-            <h3>1. Your week, analyzed — every Friday</h3>
-            <p>A PDF report lands in your email and Telegram. Where your time and attention actually went. One specific leverage point for next week. Not a summary — an analysis that knows your goals, your patterns, and what you said mattered.</p>
-        </div>
-        <div class="feature-box">
-            <h3>2. End of day, in one message</h3>
-            <p>Each evening: how your screen time mapped against your declared goals, and whether tomorrow is already set up to move. One confirm button. Done.</p>
-        </div>
-        <div class="feature-box">
-            <h3>3. Your Mac, quietly observing</h3>
-            <p>Every 5 minutes, your screen is read and scored against your weekly targets. You don't do anything. It runs in the background while you work.</p>
-        </div>
-        <div class="feature-box">
-            <h3>4. Your data lives where you already work</h3>
-            <p>Google Sheet as your behavioral database. Notion as your source of personal truth — goals, weekly reviews, reflections. KΦng reads from both and writes back what it finds.</p>
-        </div>
-        <div class="feature-box">
-            <h3>5. Capture what crosses your mind</h3>
-            <p>Dictate from your wrist or send a text to your Telegram bot. It goes into your record immediately. No app-switching, no friction, no forgetting.</p>
-        </div>
-        <div class="feature-box">
-            <h3>6. A witness, not a nag</h3>
-            <p>Every 15 minutes, a quiet notification reflects the last hour back at you — what you were doing, how it aligned. Enough to notice. Not enough to interrupt.</p>
-        </div>
-        <div class="feature-box">
-            <h3>7. Ask your week anything</h3>
-            <p>Your Telegram bot has full context of everything captured. Ask what you spent most time on Tuesday. Ask why last week felt off. It knows.</p>
-        </div>
-    </section>
-
-    <section>
-        <h2>HOW IT WORKS</h2>
-        <ol>
-            <li><strong>Set your goals in Notion:</strong> Write your weekly targets in Notion. KΦng reads them automatically every Saturday.</li>
-            <li><strong>KΦng captures the week:</strong> Your Mac activities tracked silently. Your voice notes and Telegram messages go into the same sheet.</li>
-            <li><strong>Review what matters on Friday:</strong> A PDF arrives. One week of patterns analyzed. One leverage point, evidenced and actionable.</li>
-        </ol>
-    </section>
-
-    <section id="join">
-        <h2>EARLY ACCESS</h2>
-        <p>I built this for myself first. It runs my week. Friday night I get a PDF that tells me things about how I spent my time that I wouldn't have noticed on my own...</p>
-        <p>KΦng is a working system with real rough edges. It requires a technical setup — a Mac, a Telegram account, a Google Sheet, a Notion workspace. That's why early access comes with a 20-minute call with me. Not to sell you anything. To watch where it breaks for you, so I can remove that friction for the next person.</p>
+    <div class="main-wrapper">
         
-        <form action="https://script.google.com/macros/s/AKfycbx6Fi6s6ufGR0F3QQ5C40UgeWtXUiynZOF0oBBfcZFABBTdkL40RMLv87SQ9VJXvGb0/exec" method="POST" id="early-access-form">
-            <div>
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" required>
+        <section class="hero-viewport">
+            <div class="hero-content">
+                <div class="pixel-motif">■ ■ ■</div>
+                <h1>KΦng</h1>
+                <div class="hero-tag">Personal sovereignty through digital observability.</div>
+                <div class="hero-sub">Your patterns, goals, and moments — captured quietly, surfaced timely.</div>
+                <a href="#join" class="btn" id="hero-cta-btn">Request Early Access</a>
             </div>
-            <div>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
-            <div>
-                <label for="why">What draws you to this? <em>(optional)</em></label>
-                <textarea id="why" name="why" rows="3"></textarea>
-            </div>
-            <button type="submit">Request Early Access</button>
-        </form>
-    </section>
+        </section>
 
-    <footer>
-        <p>KΦng is part of a larger system being built for people who want to live with sovereignty and clarity.</p>
-        <p>Early access is limited. There is no algorithm deciding the order. I read every submission.</p>
-    </footer>
+        <section class="content-block" id="who">
+            <span class="section-label"><span>01 /</span> Who it's for</span>
+            <p class="heavy-text">You already track yourself. You journal, you review your week, you notice patterns. You know what you want.</p>
+            <p class="body-p">You just spend too much energy holding the threads — keeping the record, maintaining the knowing, circling back to what you already figured out last Tuesday. KΦng is for people who are serious about how they spend their life, and ready to stop doing the low-level work of remembering it.</p>
+        </section>
+
+        <section class="content-block" id="what" style="padding-bottom: 40px;">
+            <span class="section-label"><span>02 /</span> What it does</span>
+            <p class="body-p">A closed infrastructure designed for absolute operational awareness. Hover over individual system nodes to reveal architecture specifications.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3><span class="index">01</span> Your week, analyzed — every Friday</h3>
+                    <div class="fold-content">
+                        A PDF report lands in your email and Telegram. Where your time and attention actually went. One specific leverage point for next week. Not a summary — an analysis that knows your goals, your patterns, and what you said mattered.
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3><span class="index">02</span> End of day, in one message</h3>
+                    <div class="fold-content">
+                        Each evening: how your screen time mapped against your declared goals, and whether tomorrow is already set up to move. One confirm button. Done.
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3><span class="index">03</span> Your Mac, quietly observing</h3>
+                    <div class="fold-content">
+                        Every 5 minutes, your screen is read and scored against your weekly targets. You don't do anything. It runs in the background while you work.
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3><span class="index">04</span> Your data lives where you already work</h3>
+                    <div class="fold-content">
+                        Google Sheet as your behavioral database. Notion as your source of personal truth — goals, weekly reviews, reflections. KΦng reads from both and writes back what it finds.
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3><span class="index">05</span> Capture what crosses your mind</h3>
+                    <div class="fold-content">
+                        Dictate from your wrist or send a text to your Telegram bot. It goes into your record immediately. No app-switching, no friction, no forgetting.
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3><span class="index">06</span> A witness, not a nag</h3>
+                    <div class="fold-content">
+                        Every 15 minutes, a quiet notification reflects the last hour back at you — what you were doing, how it aligned. Enough to notice. Not enough to interrupt.
+                    </div>
+                </div>
+                <div class="feature-box" style="grid-column: span 2;">
+                    <h3><span class="index">07</span> Ask your week anything</h3>
+                    <div class="fold-content">
+                        Your Telegram bot has full context of everything captured. Ask what you spent most time on Tuesday. Ask why last week felt off. It knows.
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <div class="video-placeholder-ui">
+                    <span>System Architecture Demonstration</span>
+                    <div class="video-play-icon">
+                        <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 8L1 15V1L13 8Z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-block" id="how">
+            <span class="section-label"><span>03 /</span> How to start</span>
+            <div class="process-list">
+                <div class="process-step">
+                    <h4>Set your goals in Notion</h4>
+                    <p>Write your weekly targets in Notion. KΦng reads them automatically every Saturday. Your daily tasks live in a Google Sheet you already own.</p>
+                </div>
+                <div class="process-step">
+                    <h4>KΦng captures the week</h4>
+                    <p>Your Mac activities tracked silently. Your voice notes and Telegram messages go into the same sheet. Everything is scored against what you said mattered.</p>
+                </div>
+                <div class="process-step">
+                    <h4>Review what matters on Friday</h4>
+                    <p>A PDF arrives. One week of patterns analyzed. One leverage point, evidenced and actionable.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-block" id="join">
+            <span class="section-label"><span>04 /</span> Node Allocation</span>
+            <p class="heavy-text">I built this for myself first. It runs my week.</p>
+            <p class="body-p" style="margin-bottom: 24px;">Friday night I get a PDF that tells me things about how I spent my time that I wouldn't have noticed on my own. KΦng is a working system with real rough edges. It requires a technical setup — a Mac, a Telegram account, a Google Sheet, a Notion workspace. That's why early access comes with a 20-minute call with me to physically watch where it breaks so I can eliminate the friction.</p>
+            
+            <div class="form-container">
+                <form action="YOUR_GOOGLE_WEB_APP_URL_HERE" method="POST" id="early-access-form">
+                    <div class="form-group">
+                        <label for="name">Identifier</label>
+                        <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Routing Address</label>
+                        <input type="email" id="email" name="email" required placeholder="name@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="why">Primary System Bottleneck (optional)</label>
+                        <textarea id="why" name="why" rows="3" placeholder="Describe your current performance bottlenecks..."></textarea>
+                    </div>
+                    <button type="submit">Request Early Access</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>KΦNG // Framework for digital observability and personal visibility plumbing.</p>
+            <p style="color: var(--text-muted); margin-top: 4px;">Node counts restricted. Input matrices verified manually.</p>
+        </footer>
+
+    </div>
 
     <script>
-        // Smooth scroll for the CTA button
+        // Hero smooth slide handling block
         document.getElementById('hero-cta-btn').addEventListener('click', function(e) {
             e.preventDefault();
             document.querySelector('#join').scrollIntoView({ behavior: 'smooth' });
         });
 
-        // AJAX Form submission handling so the page doesn't redirect awkwardly to Google
+        // Toggle Expand behavior fallback array for localized viewport interactions
+        document.querySelectorAll('.feature-box').forEach(box => {
+            box.addEventListener('click', () => {
+                const content = box.querySelector('.fold-content');
+                if(window.innerWidth <= 768) {
+                    content.style.maxHeight = content.style.maxHeight === '240px' ? '3em' : '240px';
+                }
+            });
+        });
+
         const form = document.getElementById('early-access-form');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
             const data = new FormData(form);
             const action = form.action;
             
-            // Native analytics event for tracking form submissions
-            if (window.umami) { umami.track('Form Submitted'); }
-            
             fetch(action, {
                 method: 'POST',
                 body: new URLSearchParams(data)
             })
             .then(() => {
-                form.innerHTML = "<h3 style='color: #2997ff;'>Thank you!</h3><p>Your request has been saved. I'll be in touch soon to set up your 20-minute onboarding call.</p>";
+                form.innerHTML = "<h3 style='font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px;'>[ENTRY INTANTIATED]</h3><p style='color: var(--text-body); font-size: 0.9rem;'>Payload submitted. Manual infrastructure checking pipeline active. Look out for system message to destination mail layer.</p>";
             })
             .catch(() => {
-                alert("Something went wrong. Please try again or reach out directly.");
+                alert("Interface transmission failure. Re-verify pipeline parameters and retry.");
             });
         });
     </script>
