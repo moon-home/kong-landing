@@ -408,14 +408,13 @@
         }
 
         label { 
-            display: block; 
-            margin-bottom: 8px; 
+            display: flex; 
+            margin-bottom: 10px; 
             color: var(--text-main); 
-            font-size: 0.75rem; 
+            font-size: 0.78rem; 
             font-family: var(--font-mono);
-            display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         label::before {
@@ -477,8 +476,7 @@
         }
         footer p { margin-bottom: 6px; }
     </style>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "84a45d2af5184e1cb0e51807dea37eb8"}'></script><!-- End Cloudflare Web Analytics -->
-</head>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "84a45d2af5184e1cb0e51807dea37eb8"}'></script></head>
 <body>
 
     <header class="sticky-header">
@@ -566,7 +564,7 @@
                     <span>System Architecture Demonstration</span>
                     <div class="video-play-icon">
                         <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M13 8L1 15V1L13 8Z" fill="currentColor"/>
+                            <path d="M13 8L1 15V1 L13 8Z" fill="currentColor"/>
                         </svg>
                     </div>
                 </div>
@@ -597,17 +595,17 @@
             <p class="body-p" style="margin-bottom: 24px;">Friday night I get a PDF that tells me things about how I spent my time that I wouldn't have noticed on my own. KΦng is a working system with real rough edges. It requires a technical setup — a Mac, a Telegram account, a Google Sheet, a Notion workspace. That's why early access comes with a 20-minute call with me to physically watch where it breaks so I can eliminate the friction.</p>
             
             <div class="form-container">
-                <form action="YOUR_GOOGLE_WEB_APP_URL_HERE" method="POST" id="early-access-form">
+                <form action="https://script.google.com/macros/s/AKfycbx6Fi6s6ufGR0F3QQ5C40UgeWtXUiynZOF0oBBfcZFABBTdkL40RMLv87SQ9VJXvGb0/exec" method="POST" id="early-access-form">
                     <div class="form-group">
-                        <label for="name">Identifier</label>
+                        <label for="name">Name</label>
                         <input type="text" id="name" name="name" required placeholder="e.g. John Doe">
                     </div>
                     <div class="form-group">
-                        <label for="email">Routing Address</label>
+                        <label for="email">Email</label>
                         <input type="email" id="email" name="email" required placeholder="name@domain.com">
                     </div>
                     <div class="form-group">
-                        <label for="why">Primary System Bottleneck (optional)</label>
+                        <label for="why">Why (optional)</label>
                         <textarea id="why" name="why" rows="3" placeholder="Describe your current performance bottlenecks..."></textarea>
                     </div>
                     <button type="submit">Request Early Access</button>
@@ -642,15 +640,31 @@
         const form = document.getElementById('early-access-form');
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            const data = new FormData(form);
+            
             const action = form.action;
+            // Prevent execution blocks if URL is unmodified placeholder string
+            if(action.includes("YOUR_GOOGLE_WEB_APP_URL_HERE")) {
+                alert("Pipeline Interrupted: You must swap the placeholder macro URL with your live Google Apps Script execution deployment URL.");
+                return;
+            }
+
+            // Convert to plain JSON structure matching fallback Apps Script configurations
+            const dataObj = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                why: document.getElementById('why').value
+            };
             
             fetch(action, {
                 method: 'POST',
-                body: new URLSearchParams(data)
+                mode: 'no-cors', // Drops browser pre-flight blocks for simple app scripts
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dataObj)
             })
             .then(() => {
-                form.innerHTML = "<h3 style='font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px;'>[ENTRY INTANTIATED]</h3><p style='color: var(--text-body); font-size: 0.9rem;'>Payload submitted. Manual infrastructure checking pipeline active. Look out for system message to destination mail layer.</p>";
+                form.innerHTML = "<h3 style='font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-bottom: 8px;'>[ENTRY INSTANTIATED]</h3><p style='color: var(--text-body); font-size: 0.9rem;'>Payload submitted. Manual infrastructure checking pipeline active. Look out for system message to destination mail layer.</p>";
             })
             .catch(() => {
                 alert("Interface transmission failure. Re-verify pipeline parameters and retry.");
